@@ -1,0 +1,25 @@
+# Scheduled updates of third-party GitHub Actions (DEV-37570, DEV-41033).
+#
+# - Covers the workflows under .github/workflows (scanned from "/").
+# - Weekly, one grouped PR for minor+patch bumps; majors get their own PR so input
+#   changes are reviewed one by one. Security updates open individually.
+# - Pinning style is kept as is: a SHA pin stays a SHA (with the version comment),
+#   a tag stays a tag.
+# - Internal refs (Clutch-ai/ci-cd-templates/...@master) are branch refs and are not
+#   bumped by Dependabot.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(actions)"
+    groups:
+      actions:
+        update-types:
+          - minor
+          - patch
